@@ -173,15 +173,17 @@
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 12% 5%, rgba(142, 216, 248, .34), transparent 32rem),
-    radial-gradient(ellipse at 92% 28%, rgba(201, 182, 242, .22), transparent 30rem),
-    var(--paper);
+    background: linear-gradient(
+        120deg,
+        #2e4fe0,
+        #a61fb3,
+        #f37638
+    );
   color: var(--ink);
 }
 .topbar {
-  background: rgba(255, 253, 245, .96);
-  box-shadow: 0 3px 18px rgba(33, 107, 145, .10);
+    background: #7113ec;
+    box-shadow: 0 3px 18px rgba(70, 55, 110, .10);
 }
 .brand { color: var(--blue); }
 .brand-icon { background: var(--blue); }
@@ -447,4 +449,55 @@ body {
 
 h1, h2, h3, h4, button {
     font-weight: 700;
+}
+
+.art-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: #DED9E9;
+    border: 5px solid #B9B1D0;
+    border-radius: 25px;
+    padding: 20px;
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.art-item {
+    width: 100px;
+    height: 100px;
+    background: #EAE6F2;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.art-item img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+.art-item.missing {
+    background: #F4DFA5;
+    border: 2px dashed #D9A83F;
+    font-size: 42px;
+    font-weight: bold;
+    color: #A97927;
+}
+/* Background utama EduPlay */
+body {
+    background: linear-gradient(
+        135deg,
+        #D9DDF5 0%,
+        #E5D8F0 50%,
+        #F2DCE3 100%
+    ) !important;
+}
+
+/* Header */
+.topbar {
+    background: #E5DCF2 !important;
 }
