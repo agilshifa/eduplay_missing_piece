@@ -14,20 +14,21 @@ function playFeedbackSound(type) {
             { frequency: 880, time: 0.14, duration: 0.2 }
         ]
         : [
-            { frequency: 260, time: 0, duration: 0.18 },
-            { frequency: 180, time: 0.18, duration: 0.2 }
+    { frequency: 180, time: 0, duration: 0.25 },
+    { frequency: 120, time: 0.25, duration: 0.35 },
+    { frequency: 90, time: 0.60, duration: 0.30 }
         ];
 
     notes.forEach(note => {
         const oscillator = audio.createOscillator();
         const volume = audio.createGain();
 
-        oscillator.type = "sine";
+        oscillator.type = "square";
         oscillator.frequency.value = note.frequency;
 
         volume.gain.setValueAtTime(0.001, now + note.time);
         volume.gain.linearRampToValueAtTime(
-            0.15, now + note.time + 0.02
+            0.9, now + note.time + 0.02
         );
         volume.gain.exponentialRampToValueAtTime(
             0.001, now + note.time + note.duration
