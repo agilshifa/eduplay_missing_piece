@@ -1,4 +1,48 @@
 const $ = (id) => document.getElementById(id);
+
+
+function playFeedbackSound(type) {
+    const AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    const audio = new AudioContext();
+    const now = audio.currentTime;
+
+    const notes = type === "correct"
+        ? [
+            { frequency: 660, time: 0, duration: 0.13 },
+            { frequency: 880, time: 0.14, duration: 0.2 }
+        ]
+        : [
+            { frequency: 260, time: 0, duration: 0.18 },
+            { frequency: 180, time: 0.18, duration: 0.2 }
+        ];
+
+    notes.forEach(note => {
+        const oscillator = audio.createOscillator();
+        const volume = audio.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = note.frequency;
+
+        volume.gain.setValueAtTime(0.001, now + note.time);
+        volume.gain.linearRampToValueAtTime(
+            0.15, now + note.time + 0.02
+        );
+        volume.gain.exponentialRampToValueAtTime(
+            0.001, now + note.time + note.duration
+        );
+
+        oscillator.connect(volume);
+        volume.connect(audio.destination);
+
+        oscillator.start(now + note.time);
+        oscillator.stop(now + note.time + note.duration);
+    });
+
+    setTimeout(() => audio.close(), 1000);
+}
+
 const pages = {
   home: $("homePage"),
   game: $("gamePage"),
@@ -231,6 +275,7 @@ function checkAnswer(choice, button) {
   });
 
   if (correct) {
+        playFeedbackSound("correct");
     state.correct++;
     state.streak++;
     const points = 100 + (state.streak - 1) * 10;
@@ -238,6 +283,7 @@ function checkAnswer(choice, button) {
     $("feedback").textContent = `Tepat sekali! Kamu menemukan ${state.current.missing.name}. +${points} poin`;
     $("feedback").className = "feedback good";
   } else {
+        playFeedbackSound("wrong");
     state.streak = 0;
     button.classList.add("wrong");
     $("feedback").textContent = `Belum tepat. Benda yang hilang adalah ${state.current.missing.name}.`;
