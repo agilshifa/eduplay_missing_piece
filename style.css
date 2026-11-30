@@ -703,3 +703,171 @@ body {
         padding: 15px 8px;
     }
 }
+
+/* ===== DESAIN BARU HALAMAN AWAL EDUPLAY ===== */
+
+#homePage .hero-new {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 25px;
+    padding: 45px 25px 35px;
+    background: linear-gradient(145deg, #2b2452, #514779);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+#homePage .hero-copy {
+    width: 100%;
+    max-width: 650px;
+}
+
+#homePage .hero-copy h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.12;
+    margin: 18px 0;
+    color: #fff9e9;
+}
+
+#homePage .hero-copy h1 span {
+    display: block;
+    color: #ffd66b;
+}
+
+#homePage .hero-copy p {
+    max-width: 500px;
+    margin: 0 auto 22px;
+    color: #e0d8f5;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+#homePage .hero-copy .eyebrow {
+    color: #9be7b1;
+}
+
+#homePage .hero-copy .primary-btn {
+    font-size: 16px;
+    padding: 16px 28px;
+}
+
+#homePage .mini-facts {
+    justify-content: center;
+}
+
+#homePage .hero-art {
+    width: 100%;
+    min-height: auto;
+    padding: 10px 0;
+}
+
+#homePage .art-card {
+    width: 100%;
+    max-width: 540px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+    margin: 0 auto;
+    transform: rotate(-2deg);
+    background: #ded5f5;
+    border: 5px solid #b8acd8;
+    border-radius: 25px;
+}
+
+#homePage .art-item {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    background: #f1eaff;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#homePage .art-item img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+#homePage .art-item.missing {
+    background: #ffd66b;
+    border: 2px dashed #d6a83b;
+    color: #72521a;
+    font-size: 38px;
+}
+
+/* Judul cara bermain */
+#homePage .section-heading {
+    margin: 45px 0 22px;
+}
+
+#homePage .section-heading h2 {
+    color: #2b2452;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+
+    #homePage {
+        padding: 18px 13px 40px;
+    }
+
+    #homePage .hero-new {
+        padding: 35px 17px 25px;
+        gap: 20px;
+        border-radius: 24px;
+    }
+
+    #homePage .hero-copy h1 {
+        font-size: 37px;
+        line-height: 1.12;
+    }
+
+    #homePage .hero-copy p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    #homePage .hero-copy .primary-btn {
+        font-size: 14px;
+        padding: 14px 21px;
+    }
+
+    #homePage .art-card {
+        max-width: 340px;
+        gap: 7px;
+        padding: 10px;
+        border-width: 4px;
+        transform: none;
+    }
+
+    #homePage .art-item {
+        border-radius: 12px;
+    }
+
+    #homePage .art-item.missing {
+        font-size: 28px;
+    }
+
+    #homePage .section-heading {
+        margin: 32px 0 17px;
+    }
+
+    #homePage .section-heading h2 {
+        font-size: 23px;
+    }
+
+    #homePage .steps {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #homePage .info-card {
+        padding: 20px;
+    }
+}
