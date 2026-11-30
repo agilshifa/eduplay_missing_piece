@@ -871,3 +871,232 @@ body {
         padding: 20px;
     }
 }
+
+/* =====================================
+   BACKGROUND COLORFUL HOMEPAGE EDUPLAY
+===================================== */
+
+#homePage {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+}
+
+/* Background memenuhi lebar layar */
+#homePage::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+
+    background:
+        radial-gradient(
+            circle at 12% 15%,
+            rgba(255, 214, 107, .65),
+            transparent 220px
+        ),
+        radial-gradient(
+            circle at 88% 20%,
+            rgba(155, 231, 177, .65),
+            transparent 250px
+        ),
+        radial-gradient(
+            circle at 15% 75%,
+            rgba(149, 216, 250, .7),
+            transparent 240px
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(255, 170, 165, .55),
+            transparent 230px
+        ),
+        linear-gradient(
+            135deg,
+            #d9ccff 0%,
+            #e8d9f3 48%,
+            #d9edff 100%
+        );
+}
+
+/* Dekorasi tambahan pada hero */
+#homePage .hero-new {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,.18);
+    box-shadow:
+        0 15px 35px rgba(43, 36, 82, .20),
+        0 0 0 8px rgba(255,255,255,.18);
+}
+
+/* Dekorasi sudut hero */
+#homePage .hero-new::before {
+    content: "✦";
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: #ffd66b;
+    font-size: 42px;
+    opacity: .8;
+    pointer-events: none;
+}
+
+#homePage .hero-new::after {
+    content: "✦";
+    position: absolute;
+    bottom: 25px;
+    left: 35px;
+    color: #9be7b1;
+    font-size: 32px;
+    opacity: .8;
+    pointer-events: none;
+}
+
+/* Dekorasi gambar background EduPlay */
+
+#homePage {
+    position: relative;
+    isolation: isolate;
+}
+
+.home-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.decor {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 5px rgba(43,36,82,.12));
+}
+
+.decor-duck {
+    top: 8%;
+    left: 1%;
+    transform: rotate(-12deg);
+}
+
+.decor-elephant {
+    top: 30%;
+    right: 1%;
+    width: 105px;
+    transform: rotate(9deg);
+}
+
+.decor-frog {
+    bottom: 9%;
+    left: 2%;
+    width: 85px;
+    transform: rotate(10deg);
+}
+
+.decor-star,
+.decor-puzzle {
+    position: absolute;
+    font-size: 38px;
+}
+
+.star-one {
+    top: 10%;
+    right: 13%;
+    color: #e9ae42;
+}
+
+.star-two {
+    top: 52%;
+    left: 8%;
+    color: #9b83d8;
+}
+
+.star-three {
+    bottom: 10%;
+    right: 12%;
+    color: #e69a9b;
+}
+
+.decor-puzzle {
+    top: 72%;
+    right: 3%;
+    font-size: 43px;
+}
+
+/* Penyesuaian HP */
+@media (max-width: 600px) {
+    .decor {
+        width: 48px;
+        height: 48px;
+    }
+
+    .decor-elephant {
+        width: 55px;
+    }
+
+    .decor-frog {
+        width: 45px;
+    }
+
+    .decor-star {
+        font-size: 23px;
+    }
+
+    .decor-puzzle {
+        font-size: 27px;
+    }
+}
+
+/* HEADER DENGAN BACKGROUND GAMBAR DUCKY */
+
+.topbar {
+    position: relative;
+    background-image:
+        linear-gradient(
+            rgba(226, 216, 246, 0.78),
+            rgba(226, 216, 246, 0.78)
+        ),
+        url("assets/eduplay-background.jpg");
+
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 3px 12px rgba(43, 36, 82, 0.12);
+}
+
+/* Isi header tetap seperti semula */
+.topbar .brand,
+.topbar .brand-sub {
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER EDUPLAY - BACKGROUND GAMBAR */
+
+header.topbar {
+    background:
+        linear-gradient(
+            rgba(226, 216, 246, 0.45),
+            rgba(226, 216, 246, 0.45)
+        ),
+        url("assets/eduplay-background.jpg")
+        center 35% / cover no-repeat !important;
+
+    background-color: transparent !important;
+    min-height: 68px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Logo dan tulisan tetap terlihat */
+header.topbar .brand,
+header.topbar .brand-sub {
+    position: relative;
+    z-index: 2;
+}
